@@ -1,0 +1,29 @@
+# Lesson Path
+
+A small, dependency-free engine for a playful lesson path for children aged 3–8. The demo content teaches six English words with a fox guide, with the interface in Russian or Kazakh.
+
+**Status:** early demo. Progress is stored in the browser; there is no server.
+
+## What the engine does
+
+- Steps on the path unlock one by one; finished steps can be replayed.
+- Four activity types: listen and find, drag to the mascot, colours, first letters.
+- Choose, check, continue — no lives or penalties; a missed word comes back once.
+- Speech uses the browser's built-in voice.
+- Respects the "reduced motion" system setting.
+
+## Run it
+
+```bash
+python3 -m http.server 8110 --bind 127.0.0.1
+```
+
+Then open <http://127.0.0.1:8110/>.
+
+## Add your own content
+
+Words and units are listed in `lesson.js` (`TOPICS`), `duo.js` (`UNITS`) and `app.js`. Each word needs a picture at `assets/word-<name>.svg`.
+
+## Credits
+
+Font: Rubik, SIL Open Font License (`assets/rubik-OFL.txt`).

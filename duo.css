@@ -1,0 +1,125 @@
+html.kd body,html.kd .cb-app{background:#fff}
+html.kd-home .cb-app #main>:not(.duo-home){display:none!important}
+html.kd-home .cb-app #main{display:block;padding:0 0 110px}
+html.kd .cb-app .kd-back-hidden{display:none}
+.duo-home{max-width:440px;margin:0 auto;font-family:ClubRubik,system-ui,sans-serif;color:#3c3852}
+.duo-top{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:12px 20px;background:#fff;border-bottom:2px solid #e6e4ee}
+.duo-flag{font-weight:900;font-size:14px;padding:5px 9px;border:3px solid #e6e4ee;border-radius:10px;color:#6c47d9}
+.duo-stat{display:flex;align-items:center;gap:6px;font-size:19px}
+.duo-stat svg{width:28px;height:28px;color:#ffc21c}.duo-stat img{width:32px;height:32px;object-fit:contain}
+.duo-stat.star b{color:#d99a00}.duo-stat.words b{color:#6c47d9}
+.duo-unit{--c:#6c47d9;--d:#4a2fa8;--l:#efeaff}
+.duo-unit.blue{--c:#1cb0f6;--d:#1488c4;--l:#e4f6ff}
+.duo-banner{margin:14px 16px 6px;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px;border-radius:18px;background:var(--c);box-shadow:0 5px 0 var(--d);color:#fff}
+.duo-banner small{font-size:13px;font-weight:800;opacity:.8}.duo-banner h2{margin:2px 0 0;font-size:20px;line-height:1.15;color:#fff}.duo-banner p{margin:3px 0 0;font-size:14px;opacity:.85}
+.duo-banner img{width:66px;height:66px;object-fit:contain;flex:none}
+.duo-path{position:relative;list-style:none;margin:0;padding:44px 0 14px}
+.duo-path li:not(.duo-buddy){position:relative;display:flex;flex-direction:column;align-items:center;margin-bottom:14px;translate:var(--x) 0}
+.duo-node{position:relative;width:78px;height:70px;border-radius:50%;display:grid;place-items:center;background:var(--c);box-shadow:0 8px 0 var(--d);color:#fff;text-decoration:none}
+.duo-node svg{width:36px;height:36px}.duo-node b{font-size:28px;font-weight:900}
+.duo-node::after{content:"";position:absolute;inset:8px 14px 38px;border-radius:50%;background:rgba(255,255,255,.22)}
+.duo-node.is-next{background:var(--l);box-shadow:0 8px 0 #d9d5e8;color:var(--c)}
+.duo-node.is-done{background:#ffc21c;box-shadow:0 8px 0 #d99a00}
+.duo-node.is-big{width:92px;height:84px}
+.duo-node.is-now{outline:6px solid #e6e4ee;outline-offset:8px}
+.duo-node:active{transform:translateY(8px);box-shadow:0 0 0 transparent}
+.duo-node:focus-visible{outline:4px solid #ff9f1c;outline-offset:6px}
+.duo-label{margin-top:14px;font-size:13px;font-weight:800;color:#8d89a0}
+.duo-start{position:absolute;top:-40px;z-index:2;padding:7px 14px;border:3px solid #e6e4ee;border-radius:12px;background:#fff;color:var(--c);font-weight:900;font-size:16px;text-transform:uppercase}
+.duo-start::after{content:"";position:absolute;left:50%;bottom:-9px;width:12px;height:12px;background:#fff;border:solid #e6e4ee;border-width:0 3px 3px 0;transform:translateX(-50%) rotate(45deg)}
+.duo-buddy{position:absolute;top:150px;width:120px}
+.duo-buddy.left{left:8px}.duo-buddy.right{right:8px}
+.duo-buddy img{width:100%;display:block}
+.duo-nav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:8px 12px max(10px,env(safe-area-inset-bottom));background:#fff;border-top:2px solid #e6e4ee;font-family:ClubRubik,system-ui,sans-serif}
+.duo-nav a{max-width:140px;width:100%;justify-self:center;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;border:3px solid transparent;border-radius:16px;color:#a5a1b5;font-weight:800;font-size:12px;text-decoration:none}
+.duo-nav a.on{background:#efeaff;border-color:#c9bbf5;color:#6c47d9}
+.duo-nav svg{width:28px;height:28px}
+html.kd-stories .cb-app #main,html.kd-collection .cb-app #main{padding-bottom:110px}
+html.kd-stories .cb-app .cb-back,html.kd-collection .cb-app .cb-back{display:none}
+@media (prefers-reduced-motion:no-preference){
+  .duo-node.is-now{animation:duo-hop 1.5s cubic-bezier(.3,.7,.4,1) infinite;transform-origin:50% 100%}
+  .duo-start{animation:duo-float 1.5s ease-in-out infinite}
+  .duo-path li:not(.duo-buddy){animation:duo-in .55s cubic-bezier(.2,1.6,.4,1) both;animation-delay:calc(var(--i) * 80ms)}
+  .duo-buddy img{animation:duo-buddy 3s ease-in-out infinite;transform-origin:50% 100%}
+  .duo-stat svg{animation:duo-twinkle 2.6s ease-in-out infinite}
+  .duo-nav a.on svg{animation:duo-pop .5s cubic-bezier(.2,1.8,.4,1)}
+}
+@keyframes duo-hop{0%,100%{transform:scale(1)}20%{transform:scale(1.12,.86)}50%{transform:translateY(-14px) scale(.93,1.08)}75%{transform:scale(1.07,.93)}}
+@keyframes duo-float{50%{translate:0 -7px}}
+@keyframes duo-in{from{opacity:0;scale:.4}}
+@keyframes duo-buddy{50%{transform:scale(1.05,.95) rotate(-3deg)}}
+@keyframes duo-twinkle{50%{transform:rotate(20deg) scale(1.15)}}
+@keyframes duo-pop{from{transform:scale(.4)}}
+html.kd .cb-app a.duo-node{color:#fff}
+html.kd .cb-app a.duo-node.is-next{color:var(--c)}
+.duo-path li:has(>.duo-start){padding-top:34px}
+.duo-path li:has(>.duo-start):first-child{padding-top:0}
+.duo-start{top:-40px}
+.duo-path li:not(:first-child)>.duo-start{top:-6px}
+
+/* ===== наш дизайн-кит: кремовый фон, чёрный контур, фиолетовый, лайм, персик ===== */
+html.kd body,html.kd .cb-app{background:#eff7d8 radial-gradient(#d3dfb4 1.5px,transparent 1.6px) 0 0/22px 22px}
+.duo-home{color:#211c30}
+.duo-top{gap:10px;margin:0;padding:10px 14px;background:#442b88;border:0;border-bottom:2.5px solid #211c30;border-radius:0 0 24px 24px;color:#fff}
+.duo-top h1{margin:0;font-size:1.25rem;line-height:1;font-weight:900;text-transform:uppercase;color:#fff}
+.duo-stat{padding:4px 10px;border:2.5px solid #211c30;border-radius:999px;background:#fff7e5;text-decoration:none}
+.duo-stat svg{width:22px;height:22px;stroke:#211c30;stroke-width:1.5}.duo-stat img{width:26px;height:26px}
+.duo-stat.star b,.duo-stat.words b{color:#211c30}
+.duo-unit{--c:#442b88;--l:#fff7e5;--d:#211c30}
+.duo-unit.blue{--c:#a89afd;--l:#fff7e5;--d:#211c30}
+.duo-banner{border:2.5px solid #211c30;box-shadow:0 6px 0 #211c30}
+.duo-unit.blue .duo-banner,.duo-unit.blue .duo-banner h2{color:#211c30}
+.duo-node{border:2.5px solid #211c30}
+.duo-node.is-next{background:#fff7e5;box-shadow:0 8px 0 #211c30;color:var(--c)}
+.duo-node.is-done{background:#d9f49a;box-shadow:0 8px 0 #211c30}
+html.kd .cb-app a.duo-node.is-done{color:#211c30}
+html.kd .cb-app a.duo-node.is-next{color:#442b88}
+.duo-node.is-now{outline:5px solid #a89afd}
+.duo-node:active{box-shadow:0 0 0 #211c30}
+.duo-label{color:#211c30;padding:1px 10px;background:#eff7d8;border-radius:999px}
+.duo-start{border:2.5px solid #211c30;background:#fff7e5;color:#442b88;box-shadow:0 4px 0 #211c30}
+.duo-start::after{display:none}
+.duo-nav{grid-template-columns:repeat(4,1fr);gap:8px;background:#fff7e5;border-top:2.5px solid #211c30;border-radius:24px 24px 0 0}
+.duo-nav a{border:2.5px solid transparent;color:#211c30}
+.duo-nav a.on{background:#d9f49a;border-color:#211c30;box-shadow:0 4px 0 #211c30;color:#211c30}
+.duo-nav img{width:38px;height:38px;object-fit:contain}
+html.kd-course .cb-app #main{padding-bottom:110px}
+html.kd-course .cb-app .cb-back{display:none}
+@media (prefers-reduced-motion:no-preference){
+  .duo-nav a.on img{animation:duo-pop .5s cubic-bezier(.2,1.8,.4,1)}
+}
+.duo-top h1{flex:none;white-space:nowrap;font-size:1.1rem;letter-spacing:0}
+
+/* путь как в Duolingo: следующие шаги заперты */
+html.kd .cb-app a.duo-node.is-next{background:#e9e6ef;border-color:#aaa4bb;box-shadow:0 8px 0 #aaa4bb;color:#9d97ad;cursor:default}
+html.kd .cb-app a.duo-node.is-next:active{transform:none;box-shadow:0 8px 0 #aaa4bb}
+@media (prefers-reduced-motion:no-preference){
+  .duo-node.is-next.is-shake{animation:duo-shake .4s ease-in-out}
+  html.kd .cb-app .duo-node.is-now.is-unlocked{animation:duo-unlock .7s cubic-bezier(.3,1.6,.5,1)}
+}
+@keyframes duo-shake{25%{transform:translateX(-7px)}50%{transform:translateX(7px)}75%{transform:translateX(-4px)}}
+@keyframes duo-unlock{0%{transform:scale(.7)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
+
+/* нажатие на маскота: ответ движением, без голоса */
+.duo-play{position:relative;display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation}
+.duo-play:focus-visible{outline:4px solid #ff9f1c;outline-offset:4px;border-radius:20px}
+.duo-play i{position:absolute;left:50%;top:50%;margin:-12px 0 0 -12px;font:24px/1 sans-serif;font-style:normal;color:#ffc21c;pointer-events:none}
+@media (prefers-reduced-motion:no-preference){
+  .duo-play i{animation:duo-star .7s ease-out forwards}
+  .duo-play.r0{animation:duo-jump .7s cubic-bezier(.3,.7,.4,1)}
+  .duo-play.r1{animation:duo-spin .7s cubic-bezier(.4,0,.3,1)}
+  .duo-play.r2{animation:duo-dance .7s ease-in-out}
+}
+@keyframes duo-jump{25%{transform:scale(1.12,.86)}55%{transform:translateY(-34px) scale(.94,1.08)}80%{transform:scale(1.08,.92)}}
+@keyframes duo-spin{50%{transform:translateY(-20px) scale(1.05)}100%{transform:rotate(360deg)}}
+@keyframes duo-dance{20%{transform:rotate(-14deg)}45%{transform:rotate(12deg)}70%{transform:rotate(-8deg)}}
+@keyframes duo-star{from{transform:rotate(var(--a)) translateY(-20px) scale(.4);opacity:1}to{transform:rotate(var(--a)) translateY(-84px) scale(1.1);opacity:0}}
+
+/* выбор языка на экране «Мой курс» */
+.duo-lang{display:flex;justify-content:center;gap:12px;margin:24px auto 0;padding:0;border:0}
+.duo-lang legend{width:100%;text-align:center;font-weight:900;margin-bottom:8px}
+.duo-lang label{cursor:pointer}
+.duo-lang input{position:absolute;opacity:0}
+.duo-lang span{display:block;min-width:130px;padding:14px 18px;text-align:center;font-weight:900;border:2.5px solid #211c30;border-radius:16px;background:#fff7e5;color:#211c30;box-shadow:0 5px 0 #211c30}
+.duo-lang input:checked+span{background:#d9f49a}
+.duo-lang input:focus-visible+span{outline:4px solid #ff9f1c;outline-offset:3px}
