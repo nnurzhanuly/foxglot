@@ -11,7 +11,7 @@ This demo is the first small step. The goal is an engine that lets a teacher or 
 **Planned, not built yet:**
 
 - more units, words and activity types;
-- stories with questions inside them;
+- longer stories with questions between the pages;
 - recorded voice in addition to the browser voice;
 - a parent view with the child's progress;
 - content in a simple data file, so new languages and topics are easy to add;
@@ -23,6 +23,7 @@ Ideas, issues and contributions are welcome.
 
 - Steps on the path unlock one by one; finished steps can be replayed.
 - Four activity types: listen and find, drag to the mascot, colours, first letters.
+- Short stories with a question at the end; tap a line to hear it.
 - Choose, check, continue — no lives or penalties; a missed word comes back once.
 - Speech uses the browser's built-in voice.
 - Respects the "reduced motion" system setting.

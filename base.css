@@ -9,3 +9,13 @@ body{margin:0;font-family:ClubRubik,system-ui,sans-serif;color:#211c30;backgroun
 .tl-start{width:100%;margin-top:20px;padding:16px;color:#fff;font:inherit;cursor:pointer}
 .tl-start b,.tl-start small{display:block;color:#fff}
 .back{display:inline-block;margin-top:16px;color:#442b88;font-weight:900}
+.story-pic{width:160px;display:block;margin:0 auto 12px}
+.story-card,.story-line{display:flex;width:100%;margin-bottom:14px;padding:14px 16px;background:#fff7e5;border:2.5px solid #211c30;border-radius:18px;box-shadow:0 5px 0 #211c30;color:#211c30;font:inherit;text-decoration:none;cursor:pointer}
+.story-card{align-items:center;gap:16px;font-size:1.15rem}
+.story-card img{width:72px}
+.story-line{flex-direction:column;gap:4px;text-align:left}
+.story-line b{font-size:1.2rem}
+.story-answer{font:inherit;cursor:pointer}
+.story-answer.is-right{background:#d9f49a}
+.story-answer.is-wrong{background:#ffe0b9}
+.story-result{min-height:1.5em;font-weight:900;font-size:1.3rem}

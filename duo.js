@@ -102,7 +102,7 @@
 
   function nav(view) {
     let bar = document.querySelector('.duo-nav');
-    if (!['home', 'course', 'collection'].includes(view)) { bar?.remove(); return; }
+    if (!['home', 'course', 'stories', 'collection'].includes(view)) { bar?.remove(); return; }
     if (bar && bar.dataset.view === view && bar.dataset.lang === document.documentElement.lang) return;
     bar?.remove();
     bar = document.createElement('nav');
@@ -110,7 +110,7 @@
     bar.dataset.view = view;
     bar.dataset.lang = document.documentElement.lang;
     bar.setAttribute('aria-label', T('Разделы', 'Бөлімдер'));
-    bar.innerHTML = [['home', 'mascot', T('Путь', 'Жол')], ['course', 'course', T('Язык', 'Тіл')], ['collection', 'word-bear', T('Коллекция', 'Жинақ')]]
+    bar.innerHTML = [['home', 'mascot', T('Путь', 'Жол')], ['course', 'course', T('Язык', 'Тіл')], ['stories', 'word-duck', T('Истории', 'Әңгімелер')], ['collection', 'word-bear', T('Коллекция', 'Жинақ')]]
       .map(([v, pic, t]) => `<a href="${link(v === 'home' ? '' : v)}" data-club-go="${v === 'home' ? '' : v}" class="${v === view ? 'on' : ''}"><img src="assets/${pic}.svg" alt=""><span>${t}</span></a>`).join('');
     // свои ссылки: кнопки вне корня приложения переключают раздел обычным переходом
     root.append(bar);
