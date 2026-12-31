@@ -4,6 +4,21 @@ A small, dependency-free engine for a playful lesson path for children aged 3–
 
 **Status:** early demo. Progress is stored in the browser; there is no server.
 
+## This is only the beginning
+
+This demo is the first small step. The goal is an engine that lets a teacher or parent turn their own words into a friendly lesson path, without writing code.
+
+**Planned, not built yet:**
+
+- more units, words and activity types;
+- stories with questions inside them;
+- recorded voice in addition to the browser voice;
+- a parent view with the child's progress;
+- content in a simple data file, so new languages and topics are easy to add;
+- saving progress across devices.
+
+Ideas, issues and contributions are welcome.
+
 ## What the engine does
 
 - Steps on the path unlock one by one; finished steps can be replayed.
