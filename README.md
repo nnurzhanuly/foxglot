@@ -42,3 +42,7 @@ Words and units are listed in `lesson.js` (`TOPICS`), `duo.js` (`UNITS`) and `ap
 ## Credits
 
 Font: Rubik, SIL Open Font License (`assets/rubik-OFL.txt`).
+
+## License
+
+MIT, see [LICENSE](LICENSE). The Rubik font keeps its own license.
