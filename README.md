@@ -1,8 +1,8 @@
-# Lesson Path
+# Foxglot
 
 A small, dependency-free engine for a playful lesson path for children aged 3–8. The demo content teaches six English words with a fox guide, with the interface in Russian or Kazakh.
 
-**Live demo:** https://lesson-path.vercel.app
+**Live demo:** https://foxglot.vercel.app
 
 **Status:** early demo. Progress is stored in the browser; there is no server.
 

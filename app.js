@@ -3,9 +3,9 @@
   const root = document.getElementById('club-root');
   const UNITS = { forest: ['owl', 'frog', 'bear'], farm: ['cat', 'cow', 'duck'] };
   const T = (ru, kk) => document.documentElement.lang === 'kk' ? kk : ru;
-  const DONE = 'lessonpath.done';
+  const DONE = 'foxglot.done';
   const done = () => { try { return JSON.parse(localStorage.getItem(DONE)) || []; } catch { return []; } };
-  const known = () => { try { return JSON.parse(localStorage.getItem('lessonpath.words.demo')) || []; } catch { return []; } };
+  const known = () => { try { return JSON.parse(localStorage.getItem('foxglot.words.demo')) || []; } catch { return []; } };
   const card = w => `<figure class="cb-word-row" data-figure="${w}"><img class="cb-word-picture" src="assets/word-${w}.svg" alt=""><figcaption lang="en">${w}</figcaption></figure>`;
 
   window.tilProgress = {
@@ -55,7 +55,7 @@
 
   function language(value) {
     document.documentElement.lang = value;
-    localStorage.setItem('lessonpath.lang', value);
+    localStorage.setItem('foxglot.lang', value);
     document.querySelector('.duo-nav')?.remove();
     render();
   }
@@ -79,6 +79,6 @@
   });
   root.addEventListener('change', e => { if (e.target.matches('input[name="club-language"]')) language(e.target.value); });
   window.addEventListener('popstate', render);
-  document.documentElement.lang = localStorage.getItem('lessonpath.lang') === 'kk' ? 'kk' : 'ru';
+  document.documentElement.lang = localStorage.getItem('foxglot.lang') === 'kk' ? 'kk' : 'ru';
   render();
 })();

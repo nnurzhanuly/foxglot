@@ -21,9 +21,9 @@
   ];
   const STEPS = [['listen', 'Слушай', 'Тыңда'], ['drop', 'Перетащи', 'Сүйреп апар'], ['colors', 'Цвета', 'Түстер'], ['phonics', 'Буквы', 'Әріптер'], ['all', 'Весь урок', 'Толық сабақ']];
   const route = () => String(new URLSearchParams(location.search).get('club') || 'home').split('/')[0];
-  const key = () => 'lessonpath.nodes.' + (window.tilProgress?.studentId || 'child');
+  const key = () => 'foxglot.nodes.' + (window.tilProgress?.studentId || 'child');
   const done = () => { try { return JSON.parse(localStorage.getItem(key())) || []; } catch { return []; } };
-  const young = () => localStorage.getItem('lessonpath.age') === '3-5';
+  const young = () => localStorage.getItem('foxglot.age') === '3-5';
   const still = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let fresh = false;
   const link = club => { const u = new URL(location.href); if (club) u.searchParams.set('club', club); else u.searchParams.delete('club'); return u.href; };
@@ -41,7 +41,7 @@
     const current = all.find(id => !got.includes(id));
     const box = document.createElement('div');
     box.className = 'duo-home';
-    box.innerHTML = `<header class="duo-top"><h1>Lesson<br>Path</h1><span class="duo-stat star" aria-label="${T('Пройдено', 'Өтілді')}">${ICONS.all}<b>${got.length}</b></span><a class="duo-stat words" href="${link('collection')}" data-club-go="collection" aria-label="${T('Мои слова', 'Менің сөздерім')}"><img src="assets/word-owl.svg" alt=""><b>${words()}</b></a></header>`
+    box.innerHTML = `<header class="duo-top"><h1>Fox<br>glot</h1><span class="duo-stat star" aria-label="${T('Пройдено', 'Өтілді')}">${ICONS.all}<b>${got.length}</b></span><a class="duo-stat words" href="${link('collection')}" data-club-go="collection" aria-label="${T('Мои слова', 'Менің сөздерім')}"><img src="assets/word-owl.svg" alt=""><b>${words()}</b></a></header>`
       + UNITS.map((u, n) => `<section class="duo-unit ${u.color}">
         <div class="duo-banner"><div><small>${T('Раздел ' + (n + 1), (n + 1) + '-бөлім')}</small><h2>${T(...u.title)}</h2><p lang="en">${u.en}</p></div><img src="assets/${u.pic}.svg" alt=""></div>
         <ol class="duo-path">${steps.map(([mode, ru, kk], i) => {
@@ -97,7 +97,7 @@
   }
 
   function words() {
-    try { return (JSON.parse(localStorage.getItem('lessonpath.words.' + window.tilProgress?.studentId)) || []).length; } catch { return 0; }
+    try { return (JSON.parse(localStorage.getItem('foxglot.words.' + window.tilProgress?.studentId)) || []).length; } catch { return 0; }
   }
 
   function nav(view) {
